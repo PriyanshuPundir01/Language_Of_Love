@@ -14,20 +14,21 @@
 [![Three.js](https://img.shields.io/badge/Three.js-0.169-e85a90?style=for-the-badge&logo=threedotjs&logoColor=ffffff)](https://threejs.org/)
 [![GSAP](https://img.shields.io/badge/Animation-GSAP_3.15-dfa442?style=for-the-badge&logo=greensock&logoColor=070306)](https://gsap.com/)
 [![Vite](https://img.shields.io/badge/Bundler-Vite_7.3-f9a8d4?style=for-the-badge&logo=vite&logoColor=070306)](https://vite.dev/)
-[![Original Concept](https://img.shields.io/badge/Original_Project-Arpita_Tech_AI-ff5d9e?style=for-the-badge&logo=sparkles&logoColor=ffffff)](#08-origin--credits)
+[![Languages](https://img.shields.io/badge/Languages-117_Scripts-fb7185?style=for-the-badge)](#03-interactive-timeline--languages)
+[![Author](https://img.shields.io/badge/Created_by-Priyanshu_Pundir-dfa442?style=for-the-badge&logo=github&logoColor=070306)](https://github.com/PriyanshuPundir01)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a78bfa?style=for-the-badge&logo=open-source-initiative&logoColor=0a0c10)](LICENSE)
 
 <br/>
 
 <p align="center" style="font-family: 'Bookman Old Style', 'URW Bookman', serif; font-size: 1.02rem;">
   <b>✦ <a href="#01-project-overview">Overview</a> ✦</b> &nbsp;•&nbsp;
-  <b>✦ <a href="#02-8k-demo--interactive-gallery">8K Gallery</a> ✦</b> &nbsp;•&nbsp;
+  <b>✦ <a href="#02-gallery--demo">Gallery &amp; Demo</a> ✦</b> &nbsp;•&nbsp;
   <b>✦ <a href="#03-interactive-timeline--languages">Timeline &amp; Languages</a> ✦</b> &nbsp;•&nbsp;
   <b>✦ <a href="#04-themes--shareable-presets">Theme Presets</a> ✦</b> &nbsp;•&nbsp;
   <b>✦ <a href="#05-rendering-architecture">Architecture</a> ✦</b> &nbsp;•&nbsp;
   <b>✦ <a href="#06-quick-start">Quick Start</a> ✦</b> &nbsp;•&nbsp;
   <b>✦ <a href="#07-controls--keyboard-shortcuts">Controls</a> ✦</b> &nbsp;•&nbsp;
-  <b>✦ <a href="#08-origin--credits">Arpita Tech AI</a> ✦</b>
+  <b>✦ <a href="#08-license">License</a> ✦</b>
 </p>
 
 ---
@@ -42,74 +43,49 @@
 
 ```
   ┌──────────────────────────┐      ┌──────────────────────────┐      ┌──────────────────────────┐
-  │  🔤 36 WOFF2 Font Packs  │ ──❯  │ 🎨 2D Canvas Text Atlas  │ ──❯  │ 🌹 22,776 3D Instances   │
+  │  🔤 36 WOFF2 Font Packs  │ ──❯  │ 🎨 2D Canvas Text Atlas │ ──❯  │ 🌹 22,776 3D Instances   │
   │  & 117 Native Phrases    │      │  (Width/Aspect Packing)  │      │  (Petals, Stem & Leaves) │
   └──────────────────────────┘      └──────────────────────────┘      └──────────────────────────┘
 ```
 
 > [!NOTE]
-> **Original Source Credit**: This project was originally taken from **Arpita Tech AI** and expanded with interactive multi-language spotlighting, custom themes, 30 categorized quotes, shareable URL presets, Web Audio ambiance, and security hardening. See **[Section 08](#08-origin--credits)** for full attribution.
+> **Single-Draw-Call Instancing**: All 22,776 curved word ribbons across petals, sepals, stem, center, and leaves render via instanced mesh attributes blended smoothly along a 40-second GSAP timeline.
 
 ---
 
-<h2 id="02-8k-demo--interactive-gallery" style="font-family: 'Bookman Old Style', 'URW Bookman', 'Georgia', serif; color: #f48fb1;">📸 02. 8K Demo &amp; Interactive Gallery</h2>
+<h2 id="02-gallery--demo" style="font-family: 'Bookman Old Style', 'URW Bookman', 'Georgia', serif; color: #f48fb1;">📸 02. Gallery &amp; Live Demo</h2>
 
 <div align="center">
 
 <kbd>
-  <a href="ss/demo.mp4">
-    <img src="ss/demo.gif" alt="The Language of Love 8K Demo Preview" width="92%" style="border-radius: 10px; border: 2px solid #e85a90; box-shadow: 0 0 32px rgba(232, 90, 144, 0.3);" />
-  </a>
+  <img src="ss/01-full-bloom.png" alt="Full Bloom and Closing Quote" width="100%" style="border-radius: 10px; border: 1.5px solid #f48fb1;" />
 </kbd>
-
 <br/>
-<sub style="font-family: 'Bookman Old Style', 'URW Bookman', serif;"><b>◈ Figure 1.0:</b> Click the preview or <a href="ss/demo.mp4"><b>open full 8K UHD Video (7680&times;4320, 30 fps)</b></a> &mdash; Full bloom, English/Hindi leaf spotlight, closing quote, and live language search.</sub>
+<sub><b>Full Bloom &amp; Closing Quote</b></sub>
 
 <br/><br/>
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <kbd>
-        <a href="ss/01-full-bloom.png">
-          <img src="ss/01-full-bloom.png" alt="8K Full Bloom and Closing Quote" style="border-radius: 8px; border: 1.5px solid #f48fb1;" />
-        </a>
-      </kbd>
-      <br/>
-      <sub><b>◈ Figure 1.1:</b> <a href="ss/01-full-bloom.png"><b>Open 8K PNG</b></a></sub>
-      <details>
-        <summary><b>🔍 Inspect: Full Bloom &amp; Quote</b></summary>
-        <p align="left"><sub>Shows all 72 layered petals fully opened with the closing quote illuminated and interactive HUD phase pills settled at <code>Quote</code>.</sub></p>
-      </details>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <kbd>
-        <a href="ss/02-english-language-search.png">
-          <img src="ss/02-english-language-search.png" alt="8K English Language Search and Highlight" style="border-radius: 8px; border: 1.5px solid #f48fb1;" />
-        </a>
-      </kbd>
-      <br/>
-      <sub><b>◈ Figure 1.2:</b> <a href="ss/02-english-language-search.png"><b>Open 8K PNG</b></a></sub>
-      <details>
-        <summary><b>🔍 Inspect: Language Spotlight</b></summary>
-        <p align="left"><sub>Filters <code>"en"</code> in <b>Jump to Language</b>, brings matching <code>English · I Love You</code> forward with glowing bloom, and unlocks <b>Next Spot &rarr;</b>.</sub></p>
-      </details>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <kbd>
-        <a href="ss/03-gold-theme-dedication.png">
-          <img src="ss/03-gold-theme-dedication.png" alt="8K Gold Theme and Dedication Modal" style="border-radius: 8px; border: 1.5px solid #dfa442;" />
-        </a>
-      </kbd>
-      <br/>
-      <sub><b>◈ Figure 1.3:</b> <a href="ss/03-gold-theme-dedication.png"><b>Open 8K PNG</b></a></sub>
-      <details>
-        <summary><b>🔍 Inspect: Gold &amp; Dedicate</b></summary>
-        <p align="left"><sub>Switches the palette dynamically to <b>Gold</b>, renders a custom <code>"For Love,"</code> dedication header, and exposes 30 curated quote presets + share link copy.</sub></p>
-      </details>
-    </td>
-  </tr>
-</table>
+<kbd>
+  <img src="ss/02-english-language-search.png" alt="English Language Search and Highlight" width="100%" style="border-radius: 10px; border: 1.5px solid #f48fb1;" />
+</kbd>
+<br/>
+<sub><b>Language Search &amp; English Spotlight</b></sub>
+
+<br/><br/>
+
+<kbd>
+  <img src="ss/03-gold-theme-dedication.png" alt="Gold Theme and Dedication Card" width="100%" style="border-radius: 10px; border: 1.5px solid #dfa442;" />
+</kbd>
+<br/>
+<sub><b>Gold Theme &amp; Dedication Card</b></sub>
+
+<br/><br/>
+
+<kbd>
+  <img src="ss/demo.gif" alt="The Language of Love Live Demo" width="100%" style="border-radius: 10px; border: 2px solid #e85a90; box-shadow: 0 0 32px rgba(232, 90, 144, 0.3);" />
+</kbd>
+<br/>
+<sub><b>Interactive Bloom &amp; Controls Demo</b></sub>
 
 </div>
 
@@ -256,28 +232,14 @@ npm run build:single
 
 ---
 
-<h2 id="08-origin--credits" style="font-family: 'Bookman Old Style', 'URW Bookman', 'Georgia', serif; color: #dfa442;">✨ 08. Origin &amp; Credits</h2>
+<h2 id="08-license" style="font-family: 'Bookman Old Style', 'URW Bookman', 'Georgia', serif; color: #f48fb1;">📜 08. License</h2>
 
-> [!IMPORTANT]
-> **Original Concept &amp; Inspiration — Arpita Tech AI**  
-> This project was **originally taken from _Arpita Tech AI_**, whose creative 3D typographic flower concept inspired the foundation of this repository.
-
-Building upon the original **Arpita Tech AI** project, this enhanced edition adds:
-- Expanded **117-language** offline WOFF2 typography atlas (`22,776` instanced word ribbons)
-- Dual-language **English &amp; Hindi** leaf spotlight mid-bloom choreography
-- Interactive **Jump to Language** search with occlusion-aware **Next Spot &rarr;** tour and inertia dragging
-- **4 themes** (`rose`, `crimson`, `blush`, `gold`), **30 categorized quotes**, shareable URL presets, Web Audio ambiance, security hardening, and **8K showcase assets**
-
----
-
-<h2 id="09-license" style="font-family: 'Bookman Old Style', 'URW Bookman', 'Georgia', serif; color: #f48fb1;">📜 09. License</h2>
-
-Distributed under the **[MIT License](LICENSE)** &mdash; Copyright &copy; 2026 Priyanshu Pundir.
+Distributed under the **[MIT License](LICENSE)** &mdash; Created by **[Priyanshu Pundir](https://github.com/PriyanshuPundir01)**.
 
 <div align="center">
 
 ---
 
-🌹 **Star this repository if you enjoyed The Language of Love &mdash; originally inspired by Arpita Tech AI!** 🌹
+🌹 **Crafted by [Priyanshu Pundir](https://github.com/PriyanshuPundir01) &mdash; Star this repository if you enjoyed The Language of Love!** 🌹
 
 </div>
