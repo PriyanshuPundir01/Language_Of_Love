@@ -127,7 +127,6 @@ const fragHead = `
   }
 `
 
-const solidVertex = vertex
 const solidFragment = fragHead + `
   void main() {
     if (vVis < 0.004) discard;
@@ -152,7 +151,6 @@ const solidFragment = fragHead + `
   }
 `
 
-const glowVertex = vertex
 const glowFragment = fragHead + `
   void main() {
     float hi = vHi * uHighlightMix;
@@ -188,7 +186,7 @@ export default function TypographyFlower({ atlas, flower, uniforms }) {
     return [
       new THREE.ShaderMaterial({
         uniforms: u,
-        vertexShader: solidVertex,
+        vertexShader: vertex,
         fragmentShader: solidFragment,
         side: THREE.DoubleSide,
         transparent: false,
@@ -197,7 +195,7 @@ export default function TypographyFlower({ atlas, flower, uniforms }) {
         blending: THREE.NormalBlending,
       }),
       new THREE.ShaderMaterial({
-        uniforms: u, vertexShader: glowVertex, fragmentShader: glowFragment, side: THREE.DoubleSide,
+        uniforms: u, vertexShader: vertex, fragmentShader: glowFragment, side: THREE.DoubleSide,
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       }),
     ]

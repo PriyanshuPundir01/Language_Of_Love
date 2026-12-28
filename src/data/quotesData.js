@@ -8,7 +8,6 @@ export const QUOTE_CATEGORIES = [
 ]
 
 export const QUOTES = [
-
   {
     category: 'love',
     text: 'Love has no language,\nyet every language knows how to express it.',

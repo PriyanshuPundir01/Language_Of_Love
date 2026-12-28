@@ -125,9 +125,7 @@ const OverlayHUD = forwardRef(function OverlayHUD(
       await navigator.clipboard.writeText(window.location.href)
       setCopied(true)
       setTimeout(() => setCopied(false), 1800)
-    } catch {
-
-    }
+    } catch {}
   }
 
   const trackPointer = (e) => {

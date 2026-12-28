@@ -75,7 +75,6 @@ export function buildAtlas(phrases, stacks) {
       lang: e.lang,
       text: e.text,
       aspect: e.w / CELL,
-
       uv: [e.x / ATLAS_W, 1 - (e.y + CELL) / H, (e.x + e.w) / ATLAS_W, 1 - e.y / H],
     }
   })

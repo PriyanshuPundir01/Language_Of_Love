@@ -214,7 +214,6 @@ export default function CameraController({ cam, uniforms, free, focusTarget, her
 
     let tl
     if (focusTarget.direct) {
-
       const v0 = camera.position.clone().sub(FULL_FLOWER_CENTER)
       const v1 = new THREE.Vector3(...focusTarget.camPos).sub(FULL_FLOWER_CENTER)
       const r0 = Math.max(0.5, v0.length())

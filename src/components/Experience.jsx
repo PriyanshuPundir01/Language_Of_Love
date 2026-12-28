@@ -172,7 +172,6 @@ function ReflectiveFloor() {
 }
 
 function Lighting() {
-
   return (
     <>
       <ambientLight intensity={1} color="#ffe6ee" />
