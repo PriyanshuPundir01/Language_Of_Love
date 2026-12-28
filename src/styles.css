@@ -32,10 +32,19 @@ canvas {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 22px 26px 18px;
+  padding: max(18px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  box-sizing: border-box;
   color: rgba(255, 232, 240, 0.88);
   font-family: Georgia, 'Times New Roman', serif;
   z-index: 10;
+}
+
+.hud-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
 }
 
 .hud-layer[data-theme='crimson'] {
@@ -160,20 +169,27 @@ canvas {
   font-size: clamp(19px, 2.3vw, 27px);
   line-height: 1.38;
   letter-spacing: 0.015em;
-  color: rgba(255, 228, 238, 0.94);
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9), 0 0 24px rgba(244, 120, 168, 0.22);
+  color: rgba(255, 234, 242, 0.97);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.96), 0 0 14px rgba(0, 0, 0, 0.85), 0 0 24px rgba(244, 120, 168, 0.28);
 }
 
 .hud-dedicate-to {
   font-size: clamp(15px, 1.7vw, 20px) !important;
-  color: rgba(246, 185, 205, 0.86) !important;
+  color: rgba(246, 185, 205, 0.92) !important;
   margin-bottom: 4px !important;
+}
+
+.hud-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
 }
 
 .hud-footer {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 14px;
 }
@@ -181,13 +197,14 @@ canvas {
 .hud-phases {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
 }
 
 .hud-progress-track {
-  width: min(240px, 50vw);
-  height: 1px;
-  background: rgba(255, 220, 232, 0.16);
+  width: min(240px, 44vw);
+  height: 1.5px;
+  background: rgba(255, 220, 232, 0.18);
   overflow: hidden;
 }
 
@@ -255,13 +272,13 @@ canvas {
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 228, 238, 0.16);
+  background: rgba(16, 8, 14, 0.56);
+  border: 1px solid rgba(255, 228, 238, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 4px 14px rgba(0, 0, 0, 0.34);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 14px rgba(0, 0, 0, 0.42);
   backdrop-filter: blur(14px);
-  color: rgba(255, 238, 244, 0.86);
+  color: rgba(255, 242, 247, 0.92);
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 11.5px;
   font-weight: 500;
@@ -726,9 +743,63 @@ canvas {
   flex-shrink: 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
+  .hud-layer {
+    padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+  .hud-stats {
+    gap: 6px;
+  }
+  .hud-label {
+    font-size: 10px;
+  }
+  .hud-value {
+    font-size: 20px;
+  }
+  .hud-total {
+    font-size: 11px;
+  }
+  .hud-phases {
+    gap: 6px;
+  }
+  .hud-progress-track {
+    width: min(176px, 44vw);
+  }
+  .hud-phase-list {
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .hud-phase {
+    gap: 4px;
+  }
+  .hud-dot {
+    width: 4.5px;
+    height: 4.5px;
+  }
+  .hud-quote {
+    position: static;
+    transform: translateY(8px);
+    width: min(94vw, 520px);
+    margin: 0 auto;
+  }
+  .hud-quote.visible {
+    transform: translateY(0);
+  }
+  .hud-quote p {
+    font-size: clamp(16px, 4.3vw, 21px);
+  }
+  .hud-dedicate-to {
+    font-size: clamp(14px, 3.6vw, 17px) !important;
+  }
+  .hud-footer {
+    justify-content: center;
+  }
+  .hud-controls {
+    justify-content: center;
+    gap: 7px;
+  }
   .hud-focus-pill {
-    bottom: 92px;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
     border-radius: 18px;
     padding: 9px 12px;
     gap: 8px;
@@ -736,9 +807,19 @@ canvas {
   .hud-focus-phrase {
     font-size: 14px;
   }
+  .hud-modal {
+    left: 12px;
+    right: 12px;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: 400px;
+    margin: 0 auto;
+    max-height: calc(100dvh - 175px);
+    padding: 14px 14px 13px;
+  }
   .hud-pill {
-    height: 29px;
-    padding: 0 10px;
+    height: 30px;
+    padding: 0 11px;
     font-size: 11px;
   }
 }

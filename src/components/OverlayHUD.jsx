@@ -136,19 +136,35 @@ const OverlayHUD = forwardRef(function OverlayHUD(
 
   return (
     <div className="hud-layer" data-theme={theme}>
-      <div className="hud-stats">
-        <div className="hud-metric">
-          <span className="hud-label">sentences</span>
-          <div className="hud-value-row">
-            <span ref={countRef} className="hud-value">0</span>
-            <span className="hud-total"> / {totalCount.toLocaleString('en-US')}</span>
+      <div className="hud-header">
+        <div className="hud-stats">
+          <div className="hud-metric">
+            <span className="hud-label">sentences</span>
+            <div className="hud-value-row">
+              <span ref={countRef} className="hud-value">0</span>
+              <span className="hud-total"> / {totalCount.toLocaleString('en-US')}</span>
+            </div>
+          </div>
+          <div className="hud-metric">
+            <span className="hud-label">languages</span>
+            <div className="hud-value-row">
+              <span className="hud-value">{languageCount}</span>
+              <span className="hud-total"> / {languageCount}</span>
+            </div>
           </div>
         </div>
-        <div className="hud-metric">
-          <span className="hud-label">languages</span>
-          <div className="hud-value-row">
-            <span className="hud-value">{languageCount}</span>
-            <span className="hud-total"> / {languageCount}</span>
+
+        <div className="hud-phases">
+          <div className="hud-progress-track">
+            <div ref={barRef} className="hud-progress-fill" />
+          </div>
+          <div className="hud-phase-list">
+            {PHASES.map((p) => (
+              <span key={p.id} className={`hud-phase ${phase === p.id ? 'active' : ''}`}>
+                <i className="hud-dot" style={{ background: p.dot }} />
+                {p.label}
+              </span>
+            ))}
           </div>
         </div>
       </div>
@@ -165,13 +181,6 @@ const OverlayHUD = forwardRef(function OverlayHUD(
           <span className="hud-tooltip-text">{hoverPhrase.text}</span>
         </div>
       )}
-
-      <div className={`hud-quote ${showQuote && !focusTarget ? 'visible' : ''}`}>
-        {dedication.to && <p className="hud-dedicate-to">For {dedication.to},</p>}
-        {quoteLines.map((line, i) => (
-          <p key={i}>{line}</p>
-        ))}
-      </div>
 
       {focusTarget && (
         <div className="hud-focus-pill">
@@ -312,84 +321,79 @@ const OverlayHUD = forwardRef(function OverlayHUD(
         </form>
       )}
 
-      <div className="hud-footer">
-        <div className="hud-phases">
-          <div className="hud-progress-track">
-            <div ref={barRef} className="hud-progress-fill" />
-          </div>
-          <div className="hud-phase-list">
-            {PHASES.map((p) => (
-              <span key={p.id} className={`hud-phase ${phase === p.id ? 'active' : ''}`}>
-                <i className="hud-dot" style={{ background: p.dot }} />
-                {p.label}
-              </span>
-            ))}
-          </div>
+      <div className="hud-bottom">
+        <div className={`hud-quote ${showQuote && !focusTarget ? 'visible' : ''}`}>
+          {dedication.to && <p className="hud-dedicate-to">For {dedication.to},</p>}
+          {quoteLines.map((line, i) => (
+            <p key={i}>{line}</p>
+          ))}
         </div>
 
-        <div className="hud-controls">
-          <button
-            type="button"
-            className={`hud-pill ${panel === 'languages' ? 'active' : ''}`}
-            onPointerMove={trackPointer}
-            onClick={() => setPanel((p) => (p === 'languages' ? null : 'languages'))}
-          >
-            <svg className="hud-btn-icon hud-icon-globe" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-              <circle cx="8" cy="8" r="6" />
-              <ellipse cx="8" cy="8" rx="2.7" ry="6" />
-              <line x1="2.3" y1="8" x2="13.7" y2="8" />
-            </svg>
-            <span>Languages</span>
-          </button>
-          <button
-            type="button"
-            className={`hud-pill ${soundOn ? 'active' : ''}`}
-            onPointerMove={trackPointer}
-            onClick={onToggleSound}
-          >
-            <span className={`hud-eq ${soundOn ? 'on' : ''}`} aria-hidden="true">
-              <i /><i /><i />
-            </span>
-            <span>{soundOn ? 'Sound: On' : 'Sound: Off'}</span>
-          </button>
-          <button
-            type="button"
-            className={`hud-pill ${autoLoop ? 'active' : ''}`}
-            onPointerMove={trackPointer}
-            onClick={onToggleLoop}
-          >
-            <svg className={`hud-btn-icon hud-icon-loop ${autoLoop ? 'on' : ''}`} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12.5 5.5A5 5 0 0 0 3.7 4.7" />
-              <polyline points="12.5 2.5 12.5 5.5 9.5 5.5" />
-              <path d="M3.5 10.5A5 5 0 0 0 12.3 11.3" />
-              <polyline points="3.5 13.5 3.5 10.5 6.5 10.5" />
-            </svg>
-            <span>{autoLoop ? 'Loop: On' : 'Loop: Off'}</span>
-          </button>
-          <button
-            type="button"
-            className={`hud-pill ${panel === 'dedicate' ? 'active' : ''}`}
-            onPointerMove={trackPointer}
-            onClick={() => setPanel((p) => (p === 'dedicate' ? null : 'dedicate'))}
-          >
-            <svg className="hud-btn-icon hud-icon-heart" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 13.7s-4.8-3.1-5.8-6.2C1.5 5.3 2.9 3.2 5 3.2c1.2 0 2.3.7 3 1.7.7-1 1.8-1.7 3-1.7 2.1 0 3.5 2.1 2.8 4.3-1 3.1-5.8 6.2-5.8 6.2z" />
-            </svg>
-            <span>Dedicate</span>
-          </button>
-          <button
-            type="button"
-            className={`hud-pill hud-replay ${done ? 'ready' : ''}`}
-            onPointerMove={trackPointer}
-            onClick={onReplay}
-            title="Replay growth (R)"
-          >
-            <svg className="hud-btn-icon hud-icon-replay" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3.2 6.5A5.2 5.2 0 1 1 4 11.3" />
-              <polyline points="2.5 3.5 2.9 6.8 6.2 6.4" />
-            </svg>
-            <span>Replay (R)</span>
-          </button>
+        <div className="hud-footer">
+          <div className="hud-controls">
+            <button
+              type="button"
+              className={`hud-pill ${panel === 'languages' ? 'active' : ''}`}
+              onPointerMove={trackPointer}
+              onClick={() => setPanel((p) => (p === 'languages' ? null : 'languages'))}
+            >
+              <svg className="hud-btn-icon hud-icon-globe" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" />
+                <ellipse cx="8" cy="8" rx="2.7" ry="6" />
+                <line x1="2.3" y1="8" x2="13.7" y2="8" />
+              </svg>
+              <span>Languages</span>
+            </button>
+            <button
+              type="button"
+              className={`hud-pill ${soundOn ? 'active' : ''}`}
+              onPointerMove={trackPointer}
+              onClick={onToggleSound}
+            >
+              <span className={`hud-eq ${soundOn ? 'on' : ''}`} aria-hidden="true">
+                <i /><i /><i />
+              </span>
+              <span>{soundOn ? 'Sound: On' : 'Sound: Off'}</span>
+            </button>
+            <button
+              type="button"
+              className={`hud-pill ${autoLoop ? 'active' : ''}`}
+              onPointerMove={trackPointer}
+              onClick={onToggleLoop}
+            >
+              <svg className={`hud-btn-icon hud-icon-loop ${autoLoop ? 'on' : ''}`} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12.5 5.5A5 5 0 0 0 3.7 4.7" />
+                <polyline points="12.5 2.5 12.5 5.5 9.5 5.5" />
+                <path d="M3.5 10.5A5 5 0 0 0 12.3 11.3" />
+                <polyline points="3.5 13.5 3.5 10.5 6.5 10.5" />
+              </svg>
+              <span>{autoLoop ? 'Loop: On' : 'Loop: Off'}</span>
+            </button>
+            <button
+              type="button"
+              className={`hud-pill ${panel === 'dedicate' ? 'active' : ''}`}
+              onPointerMove={trackPointer}
+              onClick={() => setPanel((p) => (p === 'dedicate' ? null : 'dedicate'))}
+            >
+              <svg className="hud-btn-icon hud-icon-heart" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 13.7s-4.8-3.1-5.8-6.2C1.5 5.3 2.9 3.2 5 3.2c1.2 0 2.3.7 3 1.7.7-1 1.8-1.7 3-1.7 2.1 0 3.5 2.1 2.8 4.3-1 3.1-5.8 6.2-5.8 6.2z" />
+              </svg>
+              <span>Dedicate</span>
+            </button>
+            <button
+              type="button"
+              className={`hud-pill hud-replay ${done ? 'ready' : ''}`}
+              onPointerMove={trackPointer}
+              onClick={onReplay}
+              title="Replay growth (R)"
+            >
+              <svg className="hud-btn-icon hud-icon-replay" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3.2 6.5A5.2 5.2 0 1 1 4 11.3" />
+                <polyline points="2.5 3.5 2.9 6.8 6.2 6.4" />
+              </svg>
+              <span>Replay (R)</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
